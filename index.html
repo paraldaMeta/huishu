@@ -148,6 +148,8 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 28px 24px;
   }
+  @media (min-width: 700px) { #core .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { #core .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .card {
     display: flex; flex-direction: column;
     background: var(--surface);
@@ -262,11 +264,11 @@
   </div><dialog id="preview" aria-labelledby="preview-title"><button type="button" aria-label="关闭预览">×</button><img alt=""><h2 id="preview-title"></h2><p></p><a target="_blank" rel="noopener">打开项目 ↗</a> <a class="dl" download hidden>下载 HTML ↓</a></dialog><footer>
     <div class="wrap">
       <span>© <span id="year">2026</span> 灰叔</span>
-      <span>更新于 <time datetime="2026-11-21">2026 年 11 月 21 日</time> · <a href="https://github.com/paraldaMeta" target="_blank" rel="noopener">github.com/paraldaMeta</a></span>
+      <span>更新于 <time datetime="2026-11-27">2026 年 11 月 27 日</time> · <a href="https://github.com/paraldaMeta" target="_blank" rel="noopener">github.com/paraldaMeta</a></span>
     </div>
   </footer>
 
-<script src="projects.js?v=play-links-20261121"></script>
+<script src="projects.js?v=core-20261127"></script>
 <script>
 (function () {
   var projects = window.PROJECTS || [];
@@ -359,14 +361,13 @@
 
   var main = document.getElementById("sections");
   var sections = {};
-  catKeys.forEach(function (k, i) {
-    var list = projects.filter(function (p) { return p.cat === k; });
+  function addSection(k, label, index, list) {
     if (!list.length) return;
     var sec = el("section", "section");
     sec.id = k;
     var head = el("div", "section-head");
-    head.appendChild(el("span", "idx", String(i + 1).padStart(2, "0")));
-    head.appendChild(el("h2", null, cats[k]));
+    if (index) head.appendChild(el("span", "idx", String(index).padStart(2, "0")));
+    head.appendChild(el("h2", null, label));
     head.appendChild(el("span", "count", list.length + " 个"));
     sec.appendChild(head);
     var grid = el("div", "grid");
@@ -378,6 +379,10 @@
     sec.appendChild(grid);
     main.appendChild(sec);
     sections[k] = { node: sec, count: head.querySelector(".count"), items: items };
+  }
+  addSection("core", "四大核心", null, projects.filter(p => p.coreOrder).sort((a, b) => a.coreOrder - b.coreOrder));
+  catKeys.forEach(function (k, i) {
+    addSection(k, cats[k], i + 1, projects.filter(p => p.cat === k && !p.coreOrder));
   });
 
   // 筛选
@@ -395,7 +400,8 @@
   var recentCount = projects.filter(function (p) { return p.recent; }).length;
   if (recentCount) chip("recent", "最近新增", recentCount);
   catKeys.forEach(function (k) {
-    if (sections[k]) chip(k, cats[k], projects.filter(function (p) { return p.cat === k; }).length);
+    var count = projects.filter(p => p.cat === k).length;
+    if (count) chip(k, cats[k], count);
   });
 
   function select(key, fromClick) {
@@ -408,12 +414,12 @@
       var section = sections[k];
       var shown = 0;
       section.items.forEach(function (item) {
-        var visible = key !== "recent" || item.project.recent;
+        var visible = key === "all" || (key === "recent" ? item.project.recent : item.project.cat === key);
         item.node.hidden = !visible;
         if (visible) shown++;
       });
       section.count.textContent = shown + " 个";
-      section.node.hidden = !shown || (key !== "all" && key !== "recent" && k !== key);
+      section.node.hidden = !shown;
     });
     if (before.size) document.querySelectorAll(".card-frame").forEach(n => {
       if (!n.offsetWidth) return;
@@ -447,5 +453,5 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
 </script>
-<script type="module" src="gallery.js?v=project-previews-20261121"></script></body>
+<script type="module" src="gallery.js?v=core-20261127"></script></body>
 </html>
