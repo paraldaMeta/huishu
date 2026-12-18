@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <title>Agy Enhancer · Google Antigravity</title>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.2" fill="#56637c" opacity=".4"/></pattern>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39405e"/><stop offset="1" stop-color="#181a2e"/></linearGradient>
+    <g id="switch">
+      <rect width="210" height="94" rx="47" fill="url(#glass)" stroke="#626e9a" stroke-width="2"/>
+      <circle cx="163" cy="47" r="35" fill="currentColor"/>
+      <path d="M50 31v32M34 47h32" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="960" height="600" fill="#101220"/>
+  <rect width="960" height="600" fill="url(#dots)"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif">
+    <text x="72" y="109" fill="#afbef4" letter-spacing="4" font-size="19">GOOGLE ANTIGRAVITY</text>
+    <text x="65" y="275" fill="#f6f6ff" font-weight="700" font-size="102" letter-spacing="-4">Agy<tspan x="65" dy="109">Enhancer</tspan></text>
+    <text x="72" y="508" fill="#95e4d4" font-size="24" letter-spacing="2">对话回溯　/　上下文管理　/　会话洞察</text>
+  </g>
+  <g transform="translate(627 148) rotate(-14 105 150)">
+    <use href="#switch" color="#9cead7"/>
+    <g transform="translate(240 114) scale(-1 1)"><use href="#switch" color="#8390b2"/></g>
+    <use href="#switch" y="228" color="#c8b2ff"/>
+  </g>
+</svg>

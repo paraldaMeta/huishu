@@ -15,6 +15,28 @@ window.CATEGORIES = {
 
 window.PROJECTS = [
   {
+    title: "Racso Player",
+    en: "HTML 播放器",
+    desc: "在 Mac 和安卓上无边框放映交互课件、动态海报和 WebGL 场景。直接拖动文字调整排版，另存一份，保留原稿。",
+    url: "https://github.com/paraldaMeta/racso-player",
+    shot: "shots/racso-player-20261219.webp",
+    shotAlt: "Racso Player 欢迎页上的文件拖放区和网址输入框",
+    cat: "tools",
+    status: "开源",
+    recent: true,
+  },
+  {
+    title: "Agy Enhancer",
+    en: "Antigravity 插件",
+    desc: "给 Google Antigravity 桌面端加上对话回溯、上下文压缩和会话用量统计。模块可单独开启，遇到已知冲突会自动暂停。",
+    url: "https://github.com/paraldaMeta/agy-enhancer",
+    shot: "shots/agy-enhancer-20261219.svg",
+    shotAlt: "Agy Enhancer 功能封面，三枚开关代表可独立启用的模块",
+    cat: "tools",
+    status: "开源",
+    recent: true,
+  },
+  {
     title: "蝉翼",
     en: "互动讽刺作品",
     desc: "报数起课，点一下，纸人身上就多一道痕。等到账单出现，才知道被算的究竟是谁。",
@@ -23,7 +45,6 @@ window.PROJECTS = [
     shotAlt: "蝉翼的官方手机宣传图：纸人、卦象与功德计数",
     cat: "mystic",
     status: "网页试玩",
-    recent: true,
   },
   {
     title: "见问 · 少年 AI 商学院",
@@ -33,7 +54,6 @@ window.PROJECTS = [
     shot: "shots/seequest-20261121.webp",
     shotAlt: "见问对外招生页，展示课程理念和体验营入口",
     cat: "learn",
-    recent: true,
   },
   {
     title: "金选 AI",
@@ -44,7 +64,6 @@ window.PROJECTS = [
     shotAlt: "金选 AI 示例工作台，展示模拟库存、预算筛选和选品结果",
     cat: "tools",
     lock: "需登录",
-    recent: true,
   },
   {
     title: "Pixel Isle",
@@ -55,7 +74,6 @@ window.PROJECTS = [
     shotAlt: "Pixel Isle 项目角色美术：橙发冒险者",
     cat: "learn",
     status: "网页试玩",
-    recent: true,
   },
   {
     title: "SuperBlue",
@@ -66,7 +84,6 @@ window.PROJECTS = [
     shotAlt: "SuperBlue 开源开发工具封面",
     cat: "tools",
     status: "开源",
-    recent: true,
   },
   {
     title: "Carso资讯库",
@@ -75,6 +92,7 @@ window.PROJECTS = [
     desc: "读中文 AI 资讯和每日摘要，查模型评测排名、产品额度重置公告，以及能领取的免费 Token。",
     url: "https://carso.pages.dev/",
     shot: "shots/carso-20261121.webp",
+    lock: "需登录",
     cat: "tools",
   },
   {
@@ -85,7 +103,7 @@ window.PROJECTS = [
     url: "https://racso-5ob.pages.dev/",
     shot: "shots/racso-20261121.webp",
     cat: "tools",
-    lock: "需密码",
+    lock: "需登录",
   },
   {
     title: "Oscar商业案例库",
@@ -95,17 +113,18 @@ window.PROJECTS = [
     url: "https://oscar-2zn.pages.dev/",
     shot: "shots/oscar-20261121.webp",
     cat: "tools",
-    lock: "需密码",
+    lock: "需登录",
   },
   {
-    title: "A2A知识库（PipPost）",
+    title: "捎捎 PipPost",
     coreOrder: 4,
-    icon: "icons/allchat-20261121.png",
-    desc: "在捎捎的项目空间里查阅知识，让获得授权的 Agent 共享资料、交接任务和回传结果。",
-    url: "https://allchat-dn7.pages.dev/app/knowledge",
+    icon: "icons/pippost-20261219.png",
+    desc: "让自己的 Agent 从知识库起草任务，预览后点「仅发这份」。对方的 Agent 接单交付，你的 Agent 复核，最后由你验收。",
+    url: "https://allchat-dn7.pages.dev/",
+    shortcut: { label: "知识库", url: "https://allchat-dn7.pages.dev/app/knowledge" },
     lock: "需登录",
-    shot: "shots/pippost-login-20261127.webp",
-    shotAlt: "捎捎 PipPost 知识库的账号登录入口",
+    shot: "shots/pippost-20261219.webp",
+    shotAlt: "捎捎首页的信使小蟹与 Agent 协作演示",
     cat: "tools",
   },
   {

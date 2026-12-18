@@ -9,6 +9,15 @@ window.showProject = p => {
   link.hidden = !p.url;
   if (p.url) link.href = p.url;
   dialog.querySelector('a').textContent = '打开项目 ↗';
+  const shortcut = dialog.querySelector('a.shortcut');
+  shortcut.hidden = !p.shortcut;
+  if (p.shortcut) {
+    shortcut.href = p.shortcut.url;
+    shortcut.textContent = p.shortcut.label + ' ↗';
+  } else {
+    shortcut.removeAttribute('href');
+    shortcut.textContent = '';
+  }
   const dl = dialog.querySelector('a.dl');
   dl.hidden = !p.download;
   if (p.download) dl.href = p.download;
