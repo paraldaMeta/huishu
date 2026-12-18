@@ -15,6 +15,36 @@ window.CATEGORIES = {
 
 window.PROJECTS = [
   {
+    title: "非标大脑",
+    en: "长期记忆实验",
+    desc: "把约好的见面地点改一次，再开一段新对话。看看 AI 记住了哪个地点、能否说清改约的经过，以及它会怎样调整待办。",
+    shot: "shots/memory-20261219.webp",
+    shotAlt: "非标大脑的会话界面，侧栏展示当前关系、主动任务和记忆来源",
+    cat: "tools",
+    lock: "私有项目",
+    recent: true,
+  },
+  {
+    title: "知己家庭",
+    en: "家庭沟通与分工",
+    desc: "从一次催作业的经历开始，复盘当时的担心，练习下一次怎么开口。把接送、会议和自己的休息时间放在一起，和家人商量分工。",
+    shot: "shots/family-20261219.webp",
+    shotAlt: "知己家庭的演示首页，展示亲子复盘、接送时间冲突和心情记录",
+    cat: "life",
+    lock: "私有项目",
+    recent: true,
+  },
+  {
+    title: "Lorebook Sandbox",
+    en: "决策推演沙盘",
+    desc: "输入一段商业谈判，查看哪些关键词触发了世界书里的决策卡片。并排比较 AI 参考这些卡片前后的建议，找出影响判断的线索。",
+    shot: "shots/decision-20261219.webp",
+    shotAlt: "决策推演沙盘中的合伙人案例、世界书卡片和双栏推演区",
+    cat: "tools",
+    lock: "私有项目",
+    recent: true,
+  },
+  {
     title: "Racso Player",
     en: "HTML 播放器",
     desc: "在 Mac 和安卓上无边框放映交互课件、动态海报和 WebGL 场景。直接拖动文字调整排版，另存一份，保留原稿。",
@@ -23,7 +53,6 @@ window.PROJECTS = [
     shotAlt: "Racso Player 欢迎页上的文件拖放区和网址输入框",
     cat: "tools",
     status: "开源",
-    recent: true,
   },
   {
     title: "Agy Enhancer",
@@ -34,7 +63,6 @@ window.PROJECTS = [
     shotAlt: "Agy Enhancer 功能封面，三枚开关代表可独立启用的模块",
     cat: "tools",
     status: "开源",
-    recent: true,
   },
   {
     title: "蝉翼",

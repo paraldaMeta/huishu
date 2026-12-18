@@ -143,7 +143,10 @@
   .section-head .count { margin-left: auto; font-size: 14px; color: var(--faint); font-variant-numeric: tabular-nums; }
 
   /* 卡片 */
-  .grid {
+  .recent-grid .section:not([hidden]), .recent-grid .grid { display: contents; }
+  .recent-grid .section-head { display: none; }
+  .recent-grid .archive-signal { grid-column: 1 / -1; margin-bottom: 0; }
+  .recent-grid, .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 28px 24px;
@@ -233,6 +236,13 @@
   }
   #preview[data-object] a[hidden] { display: none; }
   #preview a.shortcut { margin-left: 16px; }
+  .preview-only {
+    border: 0; background: none; color: var(--accent); padding: 0;
+    font: 600 14px var(--sans); cursor: zoom-in;
+  }
+  .preview-only::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .preview-only:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .preview-only:hover { text-decoration: underline; }
 </style>
 <link rel="stylesheet" href="gallery.css?v=studio1"><link rel="stylesheet" href="studio.css?v=tarot-statue"></head>
 <body>
@@ -270,7 +280,7 @@
     </div>
   </footer>
 
-<script src="projects.js?v=projects-20261219"></script>
+<script src="projects.js?v=gallery-20261219b"></script>
 <script>
 (function () {
   var projects = window.PROJECTS || [];
@@ -334,7 +344,7 @@
     body.appendChild(el("p", null, p.desc));
 
     var foot = el("div", "foot");
-    foot.appendChild(el("span", "domain", p.url ? host(p.url) : "本地运行 · 暂无公开入口"));
+    if (p.url || !p.shot) foot.appendChild(el("span", "domain", p.url ? host(p.url) : "本地运行 · 暂无公开入口"));
     if (p.url) {
       var go = el("span", "go", "↗");
       go.setAttribute("aria-hidden", "true");
@@ -346,10 +356,10 @@
     var frame = el("div", "card-frame");
     frame.appendChild(a);
     if (p.shot) {
-      var preview = el("button", "zoom", "放大 ↗");
+      var preview = p.url ? el("button", "zoom", "放大 ↗") : el("button", "preview-only", "查看预览");
       preview.setAttribute("aria-label", "预览 " + p.title);
       preview.onclick = function () { window.showProject(p); };
-      frame.appendChild(preview);
+      (p.url ? frame : foot).appendChild(preview);
     }
     if (p.shortcut) {
       var shortcut = el("a", "zoom dl", p.shortcut.label + " ↗");
@@ -419,6 +429,7 @@
     if (fromClick && !matchMedia("(prefers-reduced-motion: reduce)").matches)
       document.querySelectorAll(".card-frame").forEach(n => { if(n.offsetWidth) before.set(n,n.getBoundingClientRect()); });
     if (!buttons[key]) key = "all";
+    main.classList.toggle("recent-grid", key === "recent");
     Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute("aria-pressed", String(k === key)); });
     Object.keys(sections).forEach(function (k) {
       var section = sections[k];
@@ -463,5 +474,5 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
 </script>
-<script type="module" src="gallery.js?v=projects-20261219"></script></body>
+<script type="module" src="gallery.js?v=gallery-20261219b"></script></body>
 </html>
